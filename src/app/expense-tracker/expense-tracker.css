@@ -1,0 +1,370 @@
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    background: #f5f9fd;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    overflow-y: hidden;
+}
+
+h2,
+h3,
+th,
+td,
+span {
+    cursor: default;
+}
+
+.header-top h2 {
+    text-align: center;
+    margin: 0 0 15px;
+    font-weight: 600;
+    cursor: default;
+}
+
+.div-header {
+    padding: 20px 40px 0;
+    background-color: rgba(203, 206, 255, 0.315);
+    border-bottom: 1px solid #d4d4d45b;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.header-cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-div.filtro-fecha {
+    padding: 10px 40px;
+    margin: 0 0 10px 0;
+    background-color: rgba(204, 207, 250, 0.623);
+    box-shadow: 0px 2px 2px 1px #c7c1c16e;
+    border-radius: 0.5em;
+}
+
+.header-cards .card {
+    flex: 1;
+    padding: 8px 25px 0px;
+    border-radius: 12px;
+    background-color: rgba(204, 207, 250, 0.623);
+    box-shadow: 0px 2px 2px 1px #c7c1c16e;
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.2s;
+}
+
+.header-cards .card span {
+    font-size: 12px;
+    color: #333;
+    opacity: 0.6;
+}
+
+.card.total {
+    border-bottom: 3px solid #3b82f6;
+}
+
+
+.header-cards .card:hover {
+    transform: translateY(-3px);
+}
+
+.input-div.filtro-fecha {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-div.filtro-fecha label {
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.input-div .input-fecha {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px 4px;
+    flex: 1;
+}
+
+button,
+select,
+.input-fecha,
+.input-fecha:focus {
+    cursor: pointer;
+}
+
+.td-button button {
+    border: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.td-button button:first-child {
+    background: #fee2e2;
+}
+
+.td-button button:last-child {
+    background: #e0f2fe;
+}
+
+.td-button button:hover {
+    transform: scale(1.03);
+}
+
+.btn-agregar {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #6366f1;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-agregar:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+.tabla-scroll {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    margin: 0 40px;
+}
+
+.container-mostrar-datos {
+    width: 70%;
+}
+
+.container-mostrar-datos table {
+    width: 100%;
+    min-height: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.container-mostrar-datos table thead,
+.td-total {
+    color: white !important;
+    background-color: #6366f1;
+    padding-top: 0;
+    font-weight: bold;
+    text-align: end !important;
+}
+
+.container-mostrar-datos table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.container-mostrar-datos table th,
+.container-mostrar-datos table td {
+    padding: 8px;
+    text-align: left;
+    word-wrap: break-word;
+}
+
+.container-mostrar-datos table th {
+    text-align: center;
+}
+
+.container-mostrar-datos table tbody td {
+    padding: 2px 10px;
+    color: #333;
+    font-size: 14px;
+}
+
+.container-mostrar-datos table tbody.sin-datos td {
+    font-size: 10px;
+    font-style: italic;
+    color: #666666;
+}
+
+.container-mostrar-datos table td:last-child {
+    text-align: center;
+}
+
+.container-mostrar-datos table tbody tr,
+.container-mostrar-datos table tbody td {
+    border-bottom: 1px solid #eee;
+    border-left: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.container-formulario {
+    padding: 20px;
+    width: 30%;
+    min-height: 100%;
+    position: sticky;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(226, 228, 255);
+    box-shadow: 0 0px 12px 2px #a8a3a36e;
+    border-left: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.titulo-formulario {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 3px;
+    margin-bottom: 20px;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.titulo-formulario span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.input-div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.input-div label {
+    font-size: 12px;
+    color: #555;
+}
+
+.input-div input,
+.input-div select,
+.select-filtro-fecha {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-div input:focus,
+.input-div select:focus {
+    border-color: #63b1f1;
+    box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+}
+
+.select-filtro-fecha {
+    padding: 3px;
+}
+
+.input-div.fecha {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-div.fecha label {
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.input-div .input-fecha {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px 4px;
+    flex: 1;
+}
+
+.input-div .input-fecha .button-fecha {
+    font-size: 12px;
+    color: #333;
+    padding: 2px 6px;
+    flex-grow: 1;
+    /* crecen para llenar el espacio */
+    flex-basis: auto;
+    /* mantienen su tamaño según contenido */
+    border: 1px solid #c2c2c2;
+    border-radius: 4px;
+    background-color: #eee;
+    transition: 0.2s;
+}
+
+.input-div .input-fecha .button-fecha:hover {
+    color: #111;
+    background-color: #ddd;
+    transform: translateY(-1px);
+}
+
+.input-div .input-fecha .button-fecha.active {
+    color: #111;
+    border: 1px solid #b1aeae;
+    background-color: rgba(204, 207, 250, 0.623);
+    box-shadow: 0 0 4px 0 #b6b6b69d;
+}
+
+.gastos-ingresos{
+    display: flex;
+    background: #e0e7ff;
+    border-radius: 10px;
+    padding: 4px;
+    gap: 5px;
+    margin-bottom: 15px;
+    position: relative;
+}
+.gastos-ingresos button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-weight: 600;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.gastos-ingresos button:hover {
+    background-color: rgba(204, 207, 250, 0.623);
+}
+
+.gastos-ingresos button.active:last-child {
+    color: #22c55e;
+}
+.gastos-ingresos button.active {
+    background: whitesmoke;
+    color: #111;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.gastos-ingresos button.active:first-child {
+    color: #ef4444;
+}
+
+.cd-gasto {
+    color: red !important;
+    border-bottom: 3px solid #ef4444;
+}
+.cd-ingreso {
+    color: green !important;
+    border-bottom: 3px solid #22c55e;
+}
+.total-gasto, .gasto {
+    color: red !important;
+}
+.total-ingreso, .ingreso {
+    color: green !important;
+}
+.total{
+    font-weight: 1000;
+}

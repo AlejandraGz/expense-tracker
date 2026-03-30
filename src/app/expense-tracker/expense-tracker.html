@@ -1,0 +1,161 @@
+<div class="container">
+    <div class="container-mostrar-datos">
+        <div class="div-header">
+
+            <div class="header-top">
+                <h2>📊 Resumen de {{ filtroActual.toLowerCase() }}</h2>
+            </div>
+            <div class="header-cards">
+
+                <div class="card total">
+                    <span>Total Ingresos</span>
+                    <h3 class="total-ingreso">{{totalEntradas('ingreso') | currency: '$':'symbol':'1.0-0' }}</h3>
+                </div>
+
+                <div class="card cd-ingreso">
+                    <span>Ingreso Mínimo</span>
+                    <h3>{{entradaMinima('ingreso') | currency:'$':'symbol':'1.0-0'}} 🡇</h3>
+                </div>
+
+                <div class="card cd-ingreso">
+                    <span>Ingreso Máximo</span>
+                    <h3>{{entradaMaxima('ingreso') | currency:'$':'symbol':'1.0-0'}} 🡅</h3>
+                </div>
+
+            </div>
+
+
+            <div class="header-cards">
+
+                <div class="card total">
+                    <span>Total Gastos</span>
+                    <h3 class="total-gasto">{{totalEntradas('gasto') | currency: '$':'symbol':'1.0-0' }}</h3>
+                </div>
+
+                <div class="card cd-gasto">
+                    <span>Gasto Mínimo</span>
+                    <h3>{{entradaMinima('gasto') | currency:'$':'symbol':'1.0-0'}} 🡇</h3>
+
+                </div>
+
+                <div class="card cd-gasto">
+                    <span>Gasto Máximo</span>
+                    <h3>{{entradaMaxima('gasto') | currency:'$':'symbol':'1.0-0'}} 🡅</h3>
+                </div>
+
+            </div>
+
+            <div class="input-div filtro-fecha">
+                <label>Filtrar por:</label>
+                <div class="input-fecha">
+                    @for (fecha of filtroFechas; track $index) {
+                    <button class="button-fecha" (click)="seleccionarFiltroFecha(fecha)"
+                        [class.active]="filtroActual === fecha">
+                        {{ fecha }}
+                    </button>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <th>Fecha</th>
+                    <th>Descripcion</th>
+                    <th>Categoría</th>
+                    <th>Monto</th>
+                    <th>Opciones</th>
+                </thead>
+                <tbody>
+                    @if (movimientos.length === 0) {
+                    <tr class="sin-datos">
+                        <td colspan="5">Aún no hay datos registrados</td>
+                    </tr>
+                    } @else {
+
+                    @for (entrada of gastosIngresosFiltrados; track entrada.id) {
+                    <tr>
+                        <td>{{ entrada.fecha }}</td>
+                        <td>{{ entrada.descripcion }}</td>
+                        <td>{{ entrada.categoria }}</td>
+                        <td [class.gasto]="entrada.tipo === 'gasto'" [class.ingreso]="entrada.tipo === 'ingreso'">
+
+                            {{ entrada.tipo === 'gasto' ? '-' : '+' }}
+                            {{ entrada.monto | currency:'$':'symbol':'1.0-0' }}
+
+                        </td>
+                        <td class="td-button">
+                            <button (click)="eliminarEntrada(entrada)">❌</button>
+                            <button (click)="editarEntrada(entrada)">📝</button>
+                        </td>
+                    </tr>
+                    }
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="td-total">Total</td>
+                        <td class="total"
+                            [ngClass]="(totalEntradas('ingreso') - totalEntradas('gasto')) >= 0 ? 'ingreso' : 'gasto'">
+                            {{(totalEntradas('ingreso') - totalEntradas('gasto')) >= 0 ? '+' : ''}}
+                            {{ (totalEntradas('ingreso') - totalEntradas('gasto')) | currency:'$':'symbol':'1.0-0' }}
+
+                        </td>
+                        <td></td>
+
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+    <div class="container-formulario">
+        <h2 class="titulo-formulario">
+            Gestor financiero
+            <span>Controla tus movimientos</span>
+        </h2>
+        <div class="gastos-ingresos">
+            <button [class.active]="tipoMovimiento === 'gasto'"
+                (click)="seleccionarGastoIngreso('gasto')">Gastos</button>
+            <button [class.active]="tipoMovimiento === 'ingreso'"
+                (click)="seleccionarGastoIngreso('ingreso')">Ingresos</button>
+        </div>
+        <div class="input-div">
+            <label>Monto</label>
+            <input type="number" class="monto" [(ngModel)]="nuevoMonto" min="0" placeholder="Ej: 50000">
+        </div>
+        <div class="input-div">
+            <label>Descripcion</label>
+            <input class="descripcion" [(ngModel)]="nuevaDescripcion" placeholder="Almuerzo...">
+        </div>
+        <div class="input-div">
+            <label>Categoría</label>
+            <select [(ngModel)]="nuevaCategoria">
+                <option value="">Seleccione</option>
+
+                @if (tipoMovimiento === 'gasto') {
+                @for (categoria of categoriasGastos; track $index) {
+                <option [value]="categoria">{{ categoria }}</option>
+                }
+                }@else {
+                @for (categoria of categoriasIngresos; track $index) {
+                <option [value]="categoria">{{ categoria }}</option>
+                }
+                }
+            </select>
+        </div>
+        <div class="input-div">
+            <label>Fecha</label>
+            <input class="input-fecha" type="date" [(ngModel)]="nuevaFecha">
+        </div>
+
+        <button class="btn-agregar" (click)="agregarEntrada()">Agregar</button>
+
+
+    </div>
+
+</div>

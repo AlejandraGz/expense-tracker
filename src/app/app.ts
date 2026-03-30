@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { ExpenseTracker } from './expense-tracker/expense-tracker';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [ExpenseTracker],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
